@@ -1,4 +1,5 @@
 import { Schema, model, Document, Types } from "mongoose";
+import bcrypt from "bcryptjs";
 
 export type UserRole = "ADMIN" | "MANAGER" | "CASHIER";
 
@@ -53,13 +54,11 @@ const UserSchema = new Schema<IUser>(
 );
 
 UserSchema.methods.comparePin = async function (rawPin: string) {
-  const bcrypt = await import("bcryptjs");
   if (!this.pin) return false;
   return bcrypt.compare(rawPin, this.pin);
 };
 
 UserSchema.methods.comparePassword = async function (rawPassword: string) {
-  const bcrypt = await import("bcryptjs");
   if (!this.password) return false;
   return bcrypt.compare(rawPassword, this.password);
 };
